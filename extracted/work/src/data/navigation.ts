@@ -48,8 +48,8 @@ export const navGroups = [
 ];
 
 export const primaryLinks: NavItem[] = [
-  { label: "Field Guidebook", href: "#catalogue" },
   { label: "Customization Studio", href: "#studio" },
+  { label: "Field Guidebook", href: "#catalogue" },
   { label: "FAQs", href: "#buyers" },
   { label: "Contact", href: "#quote" },
 ];
@@ -58,9 +58,9 @@ export const footerLinks = {
   navigation: [
     { label: "About", href: "#about" },
     { label: "Football Collection", href: "#collection" },
-    { label: "Field Guidebook", href: "#catalogue" },
     { label: "Construction", href: "#construction" },
     { label: "Customization Studio", href: "#studio" },
+    { label: "Field Guidebook", href: "#catalogue" },
     { label: "Brief to Production", href: "#process" },
   ] as NavItem[],
   products: [
