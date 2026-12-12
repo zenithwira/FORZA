@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@theme {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy: #0b1930;
+  --color-deep: #071225;
+  --color-electric: #1479e8;
+  --color-electric-dark: #0f63bf;
+  --color-electric-soft: #6fb0f7;
+  --color-ice: #f1f5fa;
+  --color-slate: #526174;
+  --color-line: #dce4ee;
+
+  --shadow-card: 0 1px 2px #0b19300d, 0 8px 24px -12px #0b19302e;
+  --shadow-lift: 0 2px 4px #0b19300f, 0 22px 40px -18px #0b193052;
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+    background: #fff;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  section[id],
+  div[id="top"] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-electric);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-electric-soft);
+  }
+  ::selection {
+    background: var(--color-electric);
+    color: #fff;
+  }
+}
+
+.tech {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.slant {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+@keyframes forza-modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes forza-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-forza-modal { animation: forza-modal-in 420ms cubic-bezier(.2,.75,.25,1) both; }
+.animate-forza-rise { animation: forza-rise 700ms cubic-bezier(.2,.75,.25,1) both; }
+.animate-forza-rise-delayed { animation: forza-rise 800ms 120ms cubic-bezier(.2,.75,.25,1) both; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a, button { transition-property: color, background-color, border-color, box-shadow, transform, opacity; }
+  .interactive-card {
+    transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+  }
+  .interactive-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: #b7cce3;
+  }
+}
+
+.hero-highlight {
+  position: relative;
+  width: fit-content;
+}
+.hero-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-electric);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: forza-highlight 900ms 500ms cubic-bezier(.2,.75,.25,1) forwards;
+}
+@keyframes forza-highlight {
+  to { transform: scaleX(1); }
+}
+
+.hero-ticker { overflow: hidden; display: flex; align-items: center; }
+.hero-ticker-track { animation: forza-ticker 32s linear infinite; }
+@keyframes forza-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-ticker-group { align-items: center; }
+.hero-ticker-item { display: inline-flex; align-items: center; gap: 16px; padding: 0 28px; white-space: nowrap; color: rgba(255,255,255,.78); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.hero-ticker-item i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-electric); box-shadow: 0 0 14px rgba(20,121,232,.8); }
+@media (prefers-reduced-motion: reduce) { .hero-ticker-track { animation: none; } }
+
+@keyframes forza-page-arrive { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.forza-page-arrive { animation: forza-page-arrive 260ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .forza-page-arrive { animation: none; } }
+
+/* ===== Inside the Build — flipbook transitions & book mockup ===== */
+/*
+ * Stable page-turn: crossfade + short horizontal slide. We deliberately do NOT
+ * rotate the text layers in 3D during the turn — that was the root cause of
+ * the original text-distortion glitch. The page content lives inside a fixed
+ * scale box and only the outer wrapper animates, so text stays crisp.
+ */
+@keyframes forza-page-turn-next {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes forza-page-turn-prev {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.forza-page-turn { will-change: transform, opacity; }
+.forza-page-turn-next { animation: forza-page-turn-next 320ms cubic-bezier(.2,.75,.25,1) both; }
+.forza-page-turn-prev { animation: forza-page-turn-prev 320ms cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .forza-page-turn-next,
+  .forza-page-turn-prev { animation: none; }
+}
+
+/* ===== StPageFlip (real page-flip) reader styles =====
+ * The library reparents our .page nodes into its own stf__ structure. We keep
+ * our page content styled so it reads as a real hardcover: dark navy covers
+ * with a glossy sheen, white paper interior pages with a subtle grain and the
+ * center gutter valley shadow.
+ */
+.forza-stf-host { position: relative; }
+/* the outer drop shadow of the whole book block (grounding). Applied to the
+   host itself, since StPageFlip promotes the host element into .stf__parent. */
+.forza-stf-host.stf__parent,
+.forza-stf-host {
+  filter: drop-shadow(0 28px 48px rgba(0,0,0,.6));
+}
+/* StPageFlip's wrapper can extend beyond the book block and overlap controls
+   below; clip the extra so the nav buttons stay clickable. */
+.forza-stf-host .stf__wrapper { overflow: visible; }
+
+/* ---- SOFT (interior paper) pages ---- */
+.forza-stf-host .page { overflow: hidden; }
+.forza-stf-host .forza-page-soft { background: #ffffff; }
+.forza-stf-host .page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* faint paper grain on interior pages so the curl reads as paper, not plastic */
+.forza-stf-host .forza-page-soft .page-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: radial-gradient(circle at 30% 20%, #000 0, transparent 60%),
+    radial-gradient(circle at 70% 80%, #000 0, transparent 55%);
+}
+/* center gutter (spine valley) at the bound edge of each interior page. */
+.forza-stf-host .forza-page-soft .page-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.16), rgba(0,0,0,0));
+}
+.forza-stf-host .forza-page-soft.stf__item.--left .page-inner::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,.16), rgba(0,0,0,0));
+}
+.forza-stf-host .forza-page-soft.stf__item.--right .page-inner::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.16), rgba(0,0,0,0));
+}
+.forza-stf-host .forza-page-soft.stf__item:not(.--left):not(.--right) .page-inner::after {
+  right: 0;
+}
+
+/* ---- HARD covers ----
+ * The .page element itself (not just .page-inner) gets a solid navy background.
+ * This is the critical fix for the cover-turn glitch: when a hard cover flips,
+ * StPageFlip shows the element's own background on the reverse face. If the
+ * .page is transparent, the cover content bleeds/mirrors through. A solid bg
+ * makes the back of the board read as an opaque navy board. */
+.forza-stf-host .forza-page-hard {
+  background: #0a1730;
+}
+.forza-stf-host .forza-page-hard .page-inner {
+  background: linear-gradient(135deg, #0a1730 0%, #0e2046 55%, #0a1730 100%);
+}
+/* hard cover sheen — diagonal gloss over the navy, like a real coated board */
+.forza-stf-host .forza-page-hard .page-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 100%);
+}
+/* the board's reverse (inside of the cover) gets a slightly different tone so
+   the turn reveals a distinct inner board, not a mirror of the front. */
+.forza-stf-host .forza-page-hard .page-back,
+.forza-stf-host .forza-page-hard.--back .page-inner {
+  background: linear-gradient(135deg, #08132a 0%, #0b1a3a 55%, #08132a 100%);
+}
+
+/* Diagonal moving banner — shared by the Hero ticker and the Inside the Build
+   section. A subtle skew on the container gives the diagonal feel; the track
+   counter-skews so the text stays horizontal and legible. */
+.forza-guide-banner {
+  transform: skewY(-1.6deg);
+  transform-origin: left bottom;
+}
+.forza-guide-banner > * {
+  /* counter-skew keeps text upright */
+  transform: skewY(1.6deg);
+  transform-origin: left bottom;
+}
+.forza-guide-banner-track {
+  animation: forza-guide-banner-scroll 28s linear infinite;
+}
+@keyframes forza-guide-banner-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forza-guide-banner-track { animation: none; }
+}
+
+/* ===== Hardcover book mockup (promotional view) =====
+ *
+ * The whole book (cover + spine + page-edge strip + ground shadow) is wrapped
+ * in ONE rotated container (.forza-book-3d). All pieces are butted flush with
+ * no offset gaps, so when the container rotates they turn together as a single
+ * rigid object — the cover no longer "falls apart" from its spine/pages.
+ * Stability: the rotation is static (no hover transition on the 3D container);
+ * only the .forza-book-lift wrapper translates on hover, so the cover plane
+ * never re-projects. translateZ(0) + backface-visibility force a stable
+ * compositor layer so edges and text do not shimmer.
+ */
+.forza-book {
+  perspective: 850px;
+  transform: translateZ(0);
+}
+.forza-book-lift {
+  transition: transform 600ms cubic-bezier(.2,.75,.25,1);
+  transform: translateZ(0);
+  will-change: transform;
+}
+.forza-book:hover .forza-book-lift {
+  transform: translateY(-10px) translateZ(0);
+}
+/* the book box. rotateY (-28deg) foreshortens the width; a small rotateX (4deg)
+   tilts the top back so the cover becomes a subtle trapezoid (top edge slightly
+   narrower) — together they read as a true 3D volume, not a flat card. The page
+   block's skewY + the head edge complete the illusion. Cover sits flush (Z=0). */
+.forza-book-3d {
+  transform: rotateX(4deg) rotateY(-28deg) translateZ(0);
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* the cover sits flush in the rotated container (no translateZ offset), so it
+   never separates from the spine/page block — they turn as one rigid object. */
+.forza-book-cover {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+@media (max-width: 640px) {
+  .forza-book { perspective: 950px; }
+  .forza-book-3d { transform: rotateY(-20deg) translateZ(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forza-book-lift,
+  .forza-book:hover .forza-book-lift { transform: none; transition: none; }
+}
