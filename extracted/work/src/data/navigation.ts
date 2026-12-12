@@ -48,8 +48,8 @@ export const navGroups = [
 ];
 
 export const primaryLinks: NavItem[] = [
-  { label: "Customization Studio", href: "#studio" },
   { label: "Field Guidebook", href: "#catalogue" },
+  { label: "Customization Studio", href: "#studio" },
   { label: "FAQs", href: "#buyers" },
   { label: "Contact", href: "#quote" },
 ];
