@@ -80,14 +80,15 @@ function HardcoverBook({ onOpen }: { onOpen: () => void }) {
             rounded corners + ring keep the edges crisp against the navy bg. */}
         <span className="relative z-10 block w-[260px] sm:w-[320px]">
           <img
-            src={bookMockup}
-            alt="Inside the Build — Forza Field Guide hardcover"
-            width={932}
-            height={1365}
-            loading="lazy"
-            draggable={false}
-            className="block h-auto w-full select-none drop-shadow-[0_42px_50px_rgba(0,0,0,.85)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-          />
+              src={bookMockup}
+              alt="Inside the Build — Forza Field Guide hardcover"
+              width={695}
+              height={1024}
+              loading="lazy"
+              draggable={false}
+              className="block h-auto w-full select-none drop-shadow-[0_42px_50px_rgba(0,0,0,.85)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+/>
+
           {/* subtle electric glow rim on hover */}
           <span
             aria-hidden
